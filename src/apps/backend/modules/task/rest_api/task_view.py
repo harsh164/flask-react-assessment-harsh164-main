@@ -30,8 +30,8 @@ class TaskView(MethodView):
         if not request_data.get("title"):
             raise TaskBadRequestError("Title is required")
 
-        if not request_data.get("description"):
-            raise TaskBadRequestError("Description is required")
+        description = request_data.get("description", "")
+
 
         create_task_params = CreateTaskParams(
             account_id=account_id, title=request_data["title"], description=request_data["description"]
@@ -71,7 +71,8 @@ class TaskView(MethodView):
 
             response_data = asdict(pagination_result)
 
-            return jsonify(response_data), 200
+            return jsonify(response_data["items"]), 200
+
 
     @access_auth_middleware
     def patch(self, account_id: str, task_id: str) -> ResponseReturnValue:
