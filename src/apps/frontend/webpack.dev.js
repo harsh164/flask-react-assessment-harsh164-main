@@ -4,7 +4,7 @@ const baseConfig = require('./webpack.base');
 
 const devServerOpen = process.env.WEBPACK_DEV_DISABLE_OPEN !== 'true';
 const devServerPort = 3000;
-const devServerAPIProxyPort = 8080;
+const devServerAPIProxyPort = 5001;   // ✅ Flask backend port
 
 const config = {
   mode: 'development',
@@ -16,7 +16,6 @@ const config = {
   },
   devtool: 'inline-source-map',
   devServer: {
-    host: '0.0.0.0',
     historyApiFallback: true,
     hot: true,
     open: devServerOpen,

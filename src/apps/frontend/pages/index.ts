@@ -7,6 +7,8 @@ import Signup from 'frontend/pages/authentication/signup';
 import Dashboard from 'frontend/pages/dashboard';
 import Login from 'frontend/pages/login';
 import NotFound from 'frontend/pages/not-found/not-found.page';
+export { default as TasksPage } from "./tasks/tasks.page";
+
 
 export {
   About,

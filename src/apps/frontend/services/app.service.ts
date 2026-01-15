@@ -8,8 +8,19 @@ export default class AppService {
   }
 
   static getAxiosInstance(config?: CreateAxiosDefaults): AxiosInstance {
-    // returns an axios instance which can be used by services
-    // to make remote calls
-    return axios.create(config);
+    const instance = axios.create(config);
+
+    // Attach JWT token automatically
+    instance.interceptors.request.use((request) => {
+      const token = localStorage.getItem('access_token');
+
+      if (token) {
+        request.headers.Authorization = `Bearer ${token}`;
+      }
+
+      return request;
+    });
+
+    return instance;
   }
 }

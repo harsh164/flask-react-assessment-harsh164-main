@@ -24,7 +24,14 @@ export default class AuthService extends APIService {
       username,
       password,
     });
-    return new ApiResponse(new AccessToken(response.data));
+
+    const accessToken = new AccessToken(response.data);
+
+    // ✅ Save token for all future API calls
+    localStorage.setItem('access_token', accessToken.token);
+    localStorage.setItem('account_id', accessToken.accountId);
+
+    return new ApiResponse(accessToken);
   };
 
   sendOTP = async (phoneNumber: PhoneNumber): Promise<ApiResponse<void>> =>
@@ -46,6 +53,13 @@ export default class AuthService extends APIService {
       },
       otp_code: otp,
     });
-    return new ApiResponse(new AccessToken(response.data));
+
+    const accessToken = new AccessToken(response.data);
+
+    // ✅ Save token
+    localStorage.setItem('access_token', accessToken.token);
+    localStorage.setItem('account_id', accessToken.accountId);
+
+    return new ApiResponse(accessToken);
   };
 }
